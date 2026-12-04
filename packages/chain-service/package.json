@@ -1,0 +1,65 @@
+{
+  "name": "@robinhood-agent/chain-service",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./dist/index.js"
+    },
+    "./capability": {
+      "types": "./src/capability.ts",
+      "default": "./dist/capability.js"
+    },
+    "./intents": {
+      "types": "./src/intents.ts",
+      "default": "./dist/intents.js"
+    },
+    "./proposals": {
+      "types": "./src/proposals.ts",
+      "default": "./dist/proposals.js"
+    },
+    "./stock-token-trading": {
+      "types": "./src/stock-token-trading.ts",
+      "default": "./dist/stock-token-trading.js"
+    },
+    "./terminal-quotes": {
+      "types": "./src/terminal-quotes.ts",
+      "default": "./dist/terminal-quotes.js"
+    }
+  },
+  "types": "./src/index.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint src --max-warnings=0",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@alchemy/common": "catalog:",
+    "@alchemy/wallet-apis": "catalog:",
+    "@arbitrum/sdk": "catalog:",
+    "@robinhood-agent/automations": "workspace:*",
+    "@robinhood-agent/chain": "workspace:*",
+    "@robinhood-agent/config": "workspace:*",
+    "@robinhood-agent/db": "workspace:*",
+    "@robinhood-agent/equity-research": "workspace:*",
+    "@robinhood-agent/logging": "workspace:*",
+    "@robinhood-agent/queue": "workspace:*",
+    "@robinhood-agent/robinhood-chain": "workspace:*",
+    "@robinhood-agent/shared": "workspace:*",
+    "decimal.js": "catalog:",
+    "drizzle-orm": "catalog:",
+    "@ethersproject/providers": "catalog:",
+    "viem": "catalog:",
+    "zod": "catalog:",
+    "@robinhood-agent/token-analysis": "workspace:*",
+    "@robinhood-agent/cache": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "eslint": "catalog:",
+    "typescript": "catalog:"
+  }
+}

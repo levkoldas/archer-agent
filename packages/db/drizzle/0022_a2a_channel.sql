@@ -1,0 +1,1 @@
+ALTER TABLE "conversations" ADD COLUMN "channel" text DEFAULT 'web_chat' NOT NULL;

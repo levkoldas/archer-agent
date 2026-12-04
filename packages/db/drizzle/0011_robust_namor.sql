@@ -1,0 +1,2 @@
+ALTER TABLE "chain_action_intents" ADD COLUMN "session_id" uuid;--> statement-breakpoint
+ALTER TABLE "chain_action_intents" ADD CONSTRAINT "chain_action_intents_session_id_chain_sessions_id_fk" FOREIGN KEY ("session_id") REFERENCES "public"."chain_sessions"("id") ON DELETE restrict ON UPDATE no action;

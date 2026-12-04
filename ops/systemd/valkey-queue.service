@@ -1,0 +1,30 @@
+[Unit]
+Description=Valkey durable queue instance (BullMQ)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=notify
+User=valkey
+Group=valkey
+ExecStart=/usr/bin/valkey-server /etc/valkey/queue.conf
+Restart=on-failure
+RestartSec=3s
+TimeoutStartSec=30s
+TimeoutStopSec=30s
+UMask=0077
+LimitNOFILE=65535
+MemoryHigh=512M
+MemoryMax=768M
+MemorySwapMax=1G
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+IPAddressDeny=any
+IPAddressAllow=localhost
+ReadWritePaths=/var/lib/valkey-queue
+
+[Install]
+WantedBy=multi-user.target

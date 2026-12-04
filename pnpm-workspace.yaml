@@ -1,0 +1,191 @@
+packages:
+  - apps/*
+  - packages/*
+
+engineStrict: true
+strictPeerDependencies: true
+preferFrozenLockfile: true
+
+allowBuilds:
+  esbuild: true
+  msgpackr-extract: true
+  unrs-resolver: true
+  "@tailwindcss/oxide": true
+  "@reown/appkit": true
+  bigint-buffer: true
+  bufferutil: true
+  keccak: true
+  utf-8-validate: true
+  protobufjs: true
+
+# Keep Morpho's directly imported entity classes identical to the version used
+# inside morpho-sdk/blue-sdk-viem. Their protected fields make two otherwise
+# compatible installations nominally incompatible in TypeScript.
+overrides:
+  "@morpho-org/blue-sdk": "8.4.2"
+
+peerDependencyRules:
+  allowedVersions:
+    # Next 16.5 supports ESLint 10; legacy preset plugins have narrower metadata.
+    "eslint-plugin-import@2.32.0>eslint": "10.16.0"
+    "eslint-plugin-jsx-a11y@6.10.2>eslint": "10.16.0"
+    "eslint-plugin-react@7.37.5>eslint": "10.16.0"
+    # Wallet dependencies use declaration-only TS peers; pnpm 11 requires exact parent names.
+    "@solana/accounts@5.5.1>typescript": "7.0.2"
+    "@solana/addresses@5.5.1>typescript": "7.0.2"
+    "@solana/assertions@5.5.1>typescript": "7.0.2"
+    "@solana/codecs@5.5.1>typescript": "7.0.2"
+    "@solana/codecs-core@5.5.1>typescript": "7.0.2"
+    "@solana/codecs-data-structures@5.5.1>typescript": "7.0.2"
+    "@solana/codecs-numbers@5.5.1>typescript": "7.0.2"
+    "@solana/codecs-strings@5.5.1>typescript": "7.0.2"
+    "@solana/errors@5.5.1>typescript": "7.0.2"
+    "@solana/fast-stable-stringify@5.5.1>typescript": "7.0.2"
+    "@solana/functional@5.5.1>typescript": "7.0.2"
+    "@solana/instruction-plans@5.5.1>typescript": "7.0.2"
+    "@solana/instructions@5.5.1>typescript": "7.0.2"
+    "@solana/keys@5.5.1>typescript": "7.0.2"
+    "@solana/kit@5.5.1>typescript": "7.0.2"
+    "@solana/nominal-types@5.5.1>typescript": "7.0.2"
+    "@solana/offchain-messages@5.5.1>typescript": "7.0.2"
+    "@solana/options@5.5.1>typescript": "7.0.2"
+    "@solana/plugin-core@5.5.1>typescript": "7.0.2"
+    "@solana/programs@5.5.1>typescript": "7.0.2"
+    "@solana/promises@5.5.1>typescript": "7.0.2"
+    "@solana/rpc@5.5.1>typescript": "7.0.2"
+    "@solana/rpc-api@5.5.1>typescript": "7.0.2"
+    "@solana/rpc-parsed-types@5.5.1>typescript": "7.0.2"
+    "@solana/rpc-spec@5.5.1>typescript": "7.0.2"
+    "@solana/rpc-spec-types@5.5.1>typescript": "7.0.2"
+    "@solana/rpc-subscriptions@5.5.1>typescript": "7.0.2"
+    "@solana/rpc-subscriptions-api@5.5.1>typescript": "7.0.2"
+    "@solana/rpc-subscriptions-channel-websocket@5.5.1>typescript": "7.0.2"
+    "@solana/rpc-subscriptions-spec@5.5.1>typescript": "7.0.2"
+    "@solana/rpc-transformers@5.5.1>typescript": "7.0.2"
+    "@solana/rpc-transport-http@5.5.1>typescript": "7.0.2"
+    "@solana/rpc-types@5.5.1>typescript": "7.0.2"
+    "@solana/signers@5.5.1>typescript": "7.0.2"
+    "@solana/subscribable@5.5.1>typescript": "7.0.2"
+    "@solana/sysvars@5.5.1>typescript": "7.0.2"
+    "@solana/transaction-confirmation@5.5.1>typescript": "7.0.2"
+    "@solana/transaction-messages@5.5.1>typescript": "7.0.2"
+    "@solana/transactions@5.5.1>typescript": "7.0.2"
+    "@alchemy/wallet-api-types@0.2.0-alpha.6>typescript": "7.0.2"
+    "@0no-co/graphqlsp@1.17.5>typescript": "7.0.2"
+    # ws 7 uses the same optional Buffer validator export as ws 8.
+    "ws@7.5.13>utf-8-validate": "6.0.6"
+
+# Reviewed exact releases; keep the age gate for all other packages.
+minimumReleaseAgeStrict: true
+minimumReleaseAgeExclude:
+  - "next@16.5.0"
+  - "@next/env@16.5.0"
+  - "@next/eslint-plugin-next@16.5.0"
+  - "@next/swc-darwin-arm64@16.5.0"
+  - "@next/swc-darwin-x64@16.5.0"
+  - "@next/swc-linux-arm64-gnu@16.5.0"
+  - "@next/swc-linux-arm64-musl@16.5.0"
+  - "@next/swc-linux-x64-gnu@16.5.0"
+  - "@next/swc-linux-x64-musl@16.5.0"
+  - "@next/swc-win32-arm64-msvc@16.5.0"
+  - "@next/swc-win32-x64-msvc@16.5.0"
+  - "eslint-config-next@16.5.0"
+  - "lucide-react@1.87.0"
+  - "bullmq@6.7.11"
+  - "ai@7.0.188"
+  - "@ai-sdk/gateway@4.0.161"
+  - "@ai-sdk/mcp@2.0.109"
+  - "@ai-sdk/openai@4.0.128"
+  - "@ai-sdk/react@4.0.193"
+  - '@morpho-org/blue-sdk@8.4.2'
+  - '@morpho-org/morpho-sdk@10.5.0'
+  - ioredis@6.1.1
+  - nodemailer@10.6.3
+  - tailwind-merge@3.7.3
+
+catalog:
+  "@a2a-js/sdk": "1.3.0"
+  "@bufbuild/protobuf": "^2.17.0"
+  "@grpc/grpc-js": "^1.14.7"
+  "@modelcontextprotocol/client": "2.4.0"
+  "@modelcontextprotocol/core": "2.4.0"
+  "@modelcontextprotocol/node": "2.1.2"
+  "@types/express": "^5.0.6"
+  "express": "^5.3.0"
+  "@dnd-kit/core": "^6.3.1"
+  "@dnd-kit/sortable": "^10.0.0"
+  "@dnd-kit/utilities": "^3.2.2"
+  "@eslint/js": "^10.0.1"
+  "@ai-sdk/mcp": "^2.0.109"
+  "@ai-sdk/openai": "^4.0.128"
+  "@ai-sdk/openai-compatible": "^3.0.98"
+  "@ai-sdk/react": "^4.0.193"
+  "@ai-sdk/alibaba": "^2.0.97"
+  "@openrouter/ai-sdk-provider": "^3.1.0"
+  "@base-ui/react": "^1.9.0"
+  "@better-auth/passkey": "^1.7.29"
+  "@modelcontextprotocol/sdk": "^1.32.2"
+  "@noble/curves": "^2.4.0"
+  "@noble/hashes": "^2.4.0"
+  "@alchemy/common": "^5.3.0"
+  "@alchemy/wallet-apis": "^5.3.0"
+  "@arbitrum/sdk": "^4.1.0"
+  "@chainlink/ccip-sdk": "^1.18.1"
+  "@ethersproject/providers": "^5.8.0"
+  "@morpho-org/blue-sdk": "^8.4.2"
+  "@morpho-org/morpho-sdk": "^10.5.0"
+  "@reown/appkit": "^2.0.0"
+  "@reown/appkit-adapter-wagmi": "^2.0.0"
+  "@uniswap/permit2-sdk": "^1.4.1"
+  "@uniswap/sdk-core": "^7.22.0"
+  "@uniswap/v2-sdk": "^4.21.11"
+  "@uniswap/v3-sdk": "^3.31.11"
+  "@uniswap/v4-sdk": "^2.4.7"
+  "viem": "^2.58.8"
+  "wagmi": "^3.7.12"
+  "@tailwindcss/postcss": "^4.3.5"
+  "@tanstack/react-query": "^5.108.4"
+  "@tanstack/react-table": "^9.3.1"
+  "@tanstack/react-virtual": "^3.14.31"
+  "@types/node": "^24.19.4"
+  "@types/pg": "^8.23.1"
+  "@types/react": "^19.3.3"
+  "@types/react-dom": "^19.3.0"
+  "ai": "^7.0.188"
+  "ajv": "^8.20.0"
+  "babel-plugin-react-compiler": "^1.0.0"
+  "better-auth": "^1.7.29"
+  "bullmq": "^6.7.11"
+  "class-variance-authority": "^0.7.1"
+  "clsx": "^2.1.1"
+  "date-fns": "^4.4.0"
+  "decimal.js": "^10.6.0"
+  "drizzle-kit": "^0.31.11"
+  "drizzle-orm": "^0.45.4"
+  "eslint": "^10.16.0"
+  "eslint-config-next": "^16.5.0"
+  "ioredis": "^6.1.1"
+  "jose": "^6.2.19"
+  "jsbi": "^4.3.2"
+  "lightweight-charts": "^5.3.0"
+  "lucide-react": "^1.87.0"
+  "next": "^16.5.0"
+  "nodemailer": "^10.6.3"
+  "parse5": "^8.1.1"
+  "pg": "^8.23.1"
+  "pino": "^10.4.0"
+  "prettier": "^3.10.1"
+  "prettier-plugin-tailwindcss": "^0.8.1"
+  "rate-limiter-flexible": "^11.6.2"
+  "react": "^19.3.1"
+  "react-dom": "^19.3.1"
+  "recharts": "^3.11.3"
+  "server-only": "^0.0.1"
+  "sonner": "^2.0.8"
+  "tailwind-merge": "^3.7.3"
+  "tailwindcss": "^4.3.5"
+  "tsx": "^4.23.15"
+  "typescript": "^7.0.2"
+  "typescript-eslint": "^8.74.0"
+  "undici": "^8.14.0"
+  "zod": "^4.6.7"

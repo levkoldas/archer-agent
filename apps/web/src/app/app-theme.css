@@ -1,0 +1,785 @@
+/* Vercel-informed product chrome. Scoped to the signed-in / guest app only. */
+
+:is(.workspace-shell, .auth-workspace-shell, .workspace-theme-portal) {
+  --color-background: #000;
+  --color-foreground: #ededed;
+  --color-card: #0a0a0a;
+  --color-card-foreground: #ededed;
+  --color-popover: #0a0a0a;
+  --color-popover-foreground: #ededed;
+  --color-primary: #ededed;
+  --color-primary-foreground: #0a0a0a;
+  --color-secondary: #111;
+  --color-secondary-foreground: #ededed;
+  --color-muted: #0a0a0a;
+  --color-muted-foreground: #888;
+  --color-accent: #111;
+  --color-accent-foreground: #ededed;
+  --color-destructive: #ef4444;
+  --color-destructive-foreground: #fff;
+  --color-border: #1f1f1f;
+  --color-input: #111;
+  --color-ring: #333;
+  --color-positive: #5ee4a0;
+  --color-negative: #f87171;
+  --surface-0: #000;
+  --surface-1: #0a0a0a;
+  --surface-2: #111;
+  --surface-3: #161616;
+  --surface-highlight: rgb(255 255 255 / 0.05);
+  --border-subtle: #1f1f1f;
+  --border-strong: #2e2e2e;
+  --primary-soft: rgb(255 255 255 / 0.06);
+  --primary-softer: rgb(255 255 255 / 0.035);
+  --shadow-panel: none;
+  --shadow-float: 0 16px 48px rgb(0 0 0 / 0.45);
+  --shadow-control: none;
+  --ease-out-quart: cubic-bezier(0.4, 0, 0.2, 1);
+  --v-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  background: #000;
+  color: #ededed;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.011em;
+}
+
+/* Portalled app surfaces do not inherit `.workspace-shell` custom properties.
+ * Opt them into the same neutral product palette without giving them shell
+ * layout semantics. */
+.workspace-theme-portal {
+  background: rgb(10 10 10 / 0.97);
+  color: #ededed;
+}
+
+body:has(.workspace-shell),
+body:has(.auth-workspace-shell) {
+  background: #000;
+  color: #ededed;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+body:has(.workspace-shell)::before,
+body:has(.workspace-shell)::after,
+body:has(.auth-workspace-shell)::before,
+body:has(.auth-workspace-shell)::after {
+  display: none;
+}
+
+.workspace-shell {
+  grid-template-columns: 236px minmax(0, 1fr);
+  overflow-x: clip;
+  background: #000;
+}
+
+.workspace-shell.authenticated-shell,
+.workspace-shell.guest-shell {
+  grid-template-columns: 236px minmax(0, 1fr);
+}
+
+.workspace-shell .sidebar,
+.workspace-shell .app-sidebar,
+.workspace-shell .guest-sidebar {
+  top: 0;
+  width: 100%;
+  min-width: 0;
+  height: 100dvh;
+  margin: 0;
+  padding: 0.7rem 0.6rem 0.85rem;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border: 0;
+  border-right: 1px solid #1f1f1f;
+  border-radius: 0;
+  background: #000;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.workspace-shell .brand.app-brand,
+.workspace-shell .brand {
+  min-height: 40px;
+  border-radius: 8px;
+  transform: none;
+  transition:
+    background-color 0.15s var(--v-ease),
+    filter 0.15s var(--v-ease);
+}
+
+.workspace-shell .brand:hover {
+  background: #111;
+  transform: none;
+  filter: brightness(1.12);
+}
+
+.workspace-shell .brand-mark {
+  width: 1.7rem;
+  height: 1.7rem;
+  border: 0;
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+.workspace-shell .nav-list,
+.workspace-shell .app-sidebar .nav-list {
+  width: 100%;
+  align-items: stretch;
+  gap: 2px;
+}
+
+.workspace-shell .nav-link,
+.workspace-shell .app-sidebar .nav-link {
+  width: 100%;
+  height: 36px;
+  justify-content: flex-start;
+  gap: 0.65rem;
+  padding: 0 0.55rem;
+  border: 0;
+  border-radius: 8px;
+  color: #888;
+  box-shadow: none;
+  transform: none;
+  font-size: 13px;
+  font-weight: 500;
+  transition:
+    background-color 0.15s var(--v-ease),
+    color 0.15s var(--v-ease);
+}
+
+.workspace-shell .nav-link:hover,
+.workspace-shell .app-sidebar .nav-link:hover {
+  border: 0;
+  background: #111;
+  color: #ededed;
+  transform: none;
+  box-shadow: none;
+}
+
+.workspace-shell .nav-link.active,
+.workspace-shell .app-sidebar .nav-link.active {
+  border: 0;
+  background: #161616;
+  color: #ededed;
+  box-shadow: none;
+}
+
+.workspace-shell .nav-link.active::before,
+.workspace-shell .app-sidebar .nav-link.active::before {
+  display: none;
+}
+
+.workspace-shell .nav-icon {
+  display: grid;
+  width: 1.35rem;
+  height: 1.35rem;
+  flex: 0 0 auto;
+  place-items: center;
+  background: none;
+  box-shadow: none;
+}
+
+.workspace-shell .nav-label {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  color: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.011em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workspace-shell .sidebar-section-label {
+  margin: 0.85rem 0.55rem 0.35rem;
+  color: #666;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.workspace-shell .sidebar-new-chat {
+  border: 0 !important;
+  background: #111 !important;
+  color: #ededed !important;
+  box-shadow: none !important;
+}
+
+.workspace-shell .sidebar-new-chat:hover {
+  background: #161616 !important;
+}
+
+.workspace-shell .holder-perks-trigger,
+.workspace-shell .holder-perks-trigger-locked {
+  border: 1px solid #1f1f1f;
+  border-radius: 10px;
+  background: #0a0a0a;
+  color: #888;
+  box-shadow: none;
+}
+
+.workspace-shell .holder-perks-trigger:hover,
+.workspace-shell .holder-perks-trigger-locked:hover {
+  background: #111;
+  color: #ededed;
+}
+
+.workspace-shell .topbar {
+  min-height: 56px;
+  border-bottom: 1px solid #1f1f1f;
+  background: rgb(0 0 0 / 0.82);
+  backdrop-filter: blur(16px);
+}
+
+.workspace-shell .topbar-title {
+  color: #ededed;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.workspace-shell .shell-icon-button,
+.workspace-shell .notification-badge {
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  color: #888 !important;
+  transform: none !important;
+}
+
+.workspace-shell .shell-icon-button:hover,
+.workspace-shell .notification-badge:hover {
+  border: 0 !important;
+  background: #111 !important;
+  color: #ededed !important;
+  transform: none !important;
+}
+
+.workspace-shell .button,
+.auth-workspace-shell .button {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #ededed;
+  color: #0a0a0a;
+  box-shadow: none;
+  filter: none;
+  font-size: 13px;
+  font-weight: 500;
+  transform: none;
+  transition:
+    opacity 0.15s var(--v-ease),
+    background-color 0.15s var(--v-ease);
+}
+
+.workspace-shell .button:hover:not(:disabled),
+.auth-workspace-shell .button:hover:not(:disabled) {
+  background: #fff;
+  filter: none;
+  opacity: 0.92;
+  transform: none;
+}
+
+.workspace-shell .button:active:not(:disabled),
+.auth-workspace-shell .button:active:not(:disabled) {
+  transform: none;
+}
+
+.workspace-shell .button.secondary,
+.auth-workspace-shell .button.secondary {
+  border: 0;
+  background: #0a0a0a;
+  box-shadow: 0 0 0 1px #2e2e2e;
+  color: #ededed;
+}
+
+.workspace-shell .button.secondary:hover:not(:disabled),
+.auth-workspace-shell .button.secondary:hover:not(:disabled) {
+  background: #111;
+  box-shadow: 0 0 0 1px #444;
+}
+
+.workspace-shell .button.danger,
+.auth-workspace-shell .button.danger {
+  background: #ef4444;
+  color: #fff;
+  box-shadow: none;
+}
+
+.workspace-shell .text-button,
+.workspace-shell .icon-button {
+  border-radius: 8px;
+  box-shadow: none;
+  transform: none;
+  transition:
+    background-color 0.15s var(--v-ease),
+    color 0.15s var(--v-ease),
+    border-color 0.15s var(--v-ease);
+}
+
+.workspace-shell .text-button:hover {
+  background: #111;
+  transform: none;
+}
+
+.workspace-shell .icon-button {
+  border: 1px solid #2e2e2e;
+  background: #0a0a0a;
+}
+
+.workspace-shell .icon-button.primary {
+  border-color: transparent;
+  background: #ededed;
+  color: #0a0a0a;
+}
+
+.workspace-shell .agent-workspace::before,
+.workspace-shell .agent-workspace::after {
+  display: none;
+}
+
+.workspace-shell .agent-toolbar {
+  border-bottom-color: #1f1f1f;
+  background: transparent;
+}
+
+.workspace-shell .agent-composer {
+  border: 1px solid #2e2e2e;
+  border-radius: 12px;
+  background: #0a0a0a;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.workspace-shell .agent-composer:focus-within {
+  border-color: #444;
+  box-shadow: 0 0 0 3px rgb(255 255 255 / 0.06);
+}
+
+.workspace-shell .agent-composer-dock {
+  background: linear-gradient(to bottom, transparent, #000 40%);
+}
+
+.workspace-shell .agent-composer-submit {
+  border: 0 !important;
+  background: #ededed !important;
+  box-shadow: none !important;
+  color: #0a0a0a !important;
+}
+
+.workspace-shell .starter-prompts button {
+  border: 1px solid #2e2e2e;
+  border-radius: 999px;
+  background: #0a0a0a;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.workspace-shell .starter-prompts button:hover {
+  border-color: #444;
+  background: #111;
+}
+
+.workspace-shell .empty-panel,
+.workspace-shell .panel,
+.workspace-shell .card,
+.workspace-shell .context-card,
+.workspace-shell .chart-frame {
+  border-color: #1f1f1f;
+  background: #0a0a0a;
+  box-shadow: none;
+}
+
+.workspace-shell .empty-panel {
+  border-radius: 12px;
+  background: #0a0a0a;
+}
+
+.workspace-shell .page-heading h1,
+.workspace-shell .content h1 {
+  color: #ededed;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+.workspace-shell input:not([type="checkbox"]):not([type="radio"]),
+.workspace-shell textarea,
+.workspace-shell select {
+  border: 1px solid #2e2e2e;
+  border-radius: 8px;
+  background: #0a0a0a;
+  color: #ededed;
+  box-shadow: none;
+}
+
+.workspace-shell input:not([type="checkbox"]):not([type="radio"]):focus,
+.workspace-shell textarea:focus,
+.workspace-shell select:focus {
+  border-color: #444;
+  outline: none;
+  box-shadow: 0 0 0 3px rgb(255 255 255 / 0.06);
+}
+
+.auth-workspace-shell {
+  background: #000;
+}
+
+.auth-workspace-shell::before {
+  display: none;
+}
+
+.auth-workspace-shell .auth-panel {
+  border: 1px solid #1f1f1f;
+  border-radius: 12px;
+  background: #0a0a0a;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.auth-workspace-shell .auth-brand:hover {
+  background: #111;
+}
+
+.workspace-shell .wallet-auth-button,
+.workspace-shell .passkey-auth-button,
+.workspace-shell .wallet-chooser-list button,
+.workspace-shell .wallet-settings-row,
+.workspace-shell .notification-item,
+.auth-workspace-shell .wallet-auth-button,
+.auth-workspace-shell .passkey-auth-button,
+.auth-workspace-shell .wallet-chooser-list button {
+  border-color: #2e2e2e;
+  border-radius: 10px;
+  background: #0a0a0a;
+  box-shadow: none;
+}
+
+.workspace-shell .notification-badge .count-pill {
+  border-color: #000;
+  background: #ededed;
+  color: #0a0a0a;
+}
+
+.workspace-shell .guest-brand {
+  border: 0;
+  border-radius: 8px;
+}
+
+.workspace-shell .guest-brand:hover {
+  background: #111;
+}
+
+.workspace-shell .guest-nav-link {
+  border-radius: 8px;
+  color: #888;
+}
+
+.workspace-shell .guest-nav-link:hover,
+.workspace-shell .guest-nav-link[aria-current="page"] {
+  background: #111;
+  color: #ededed;
+}
+
+.workspace-shell .guest-nav-link,
+.workspace-shell .guest-login-button,
+.workspace-shell .guest-signup-button {
+  border-radius: 8px;
+}
+
+.workspace-shell .guest-signin-card {
+  border: 1px solid #1f1f1f;
+  border-radius: 12px;
+  background: #0a0a0a;
+  box-shadow: none;
+}
+
+.workspace-shell .guest-signup-button,
+.workspace-shell .guest-login-button {
+  min-height: 36px;
+  border-radius: 999px;
+}
+
+.workspace-shell ::selection {
+  background: rgb(255 255 255 / 0.18);
+  color: #fff;
+}
+
+@media (max-width: 767px) {
+  .workspace-shell,
+  .workspace-shell.authenticated-shell,
+  .workspace-shell.guest-shell {
+    grid-template-columns: 1fr;
+    min-width: 0;
+  }
+
+  .workspace-shell .sidebar,
+  .workspace-shell .app-sidebar,
+  .workspace-shell .guest-sidebar {
+    display: none;
+  }
+
+  .workspace-shell .guest-menu-button,
+  .workspace-shell .app-menu-button,
+  .workspace-shell .guest-menu-close {
+    display: inline-flex;
+    width: 40px;
+    height: 40px;
+    border: 1px solid #2e2e2e;
+    border-radius: 999px;
+    background: #0a0a0a;
+    color: #ededed;
+  }
+
+  .workspace-shell .guest-menu-button:hover,
+  .workspace-shell .app-menu-button:hover,
+  .workspace-shell .guest-menu-close:hover {
+    background: #111;
+    color: #ededed;
+  }
+
+  .workspace-shell .guest-menu-backdrop {
+    background: rgb(0 0 0 / 0.62);
+  }
+
+  .workspace-shell .guest-mobile-drawer,
+  .workspace-shell .app-mobile-drawer {
+    width: min(20rem, 88vw);
+    padding: 0.75rem 0.7rem 1rem;
+    border-right: 1px solid #1f1f1f;
+    background: #000;
+    box-shadow: 18px 0 48px rgb(0 0 0 / 0.55);
+  }
+
+  .workspace-shell .app-mobile-drawer .app-brand {
+    min-height: 40px;
+    padding: 0.15rem 0.2rem;
+  }
+
+  .workspace-shell .app-mobile-drawer .nav-link {
+    min-height: 44px;
+    height: auto;
+  }
+
+  .workspace-shell .topbar {
+    min-height: 56px;
+    padding: 0.45rem 0.7rem;
+    gap: 0.55rem;
+  }
+
+  .workspace-shell .topbar-context {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .workspace-shell .topbar-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .workspace-shell .topbar-actions {
+    gap: 0.2rem;
+    margin-left: auto;
+  }
+
+  .workspace-shell .shell-icon-button,
+  .workspace-shell .notification-badge {
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px;
+  }
+
+  .workspace-shell .content {
+    overflow-x: clip;
+    padding: 1rem 0.9rem calc(5.4rem + env(safe-area-inset-bottom));
+  }
+
+  .workspace-shell .content.chat-content {
+    padding: 0;
+  }
+
+  .workspace-shell .page-heading {
+    padding: 1rem 1.05rem 1.1rem;
+    border-radius: 12px;
+  }
+
+  .workspace-shell .page-heading h1,
+  .workspace-shell .content h1 {
+    font-size: clamp(1.45rem, 7vw, 2rem);
+  }
+
+  .workspace-shell .button,
+  .auth-workspace-shell .button {
+    min-height: 40px;
+  }
+
+  .workspace-shell .agent-composer-dock {
+    padding: 0.2rem 0.7rem calc(0.65rem + env(safe-area-inset-bottom));
+  }
+
+  .workspace-shell.authenticated-shell .agent-composer-dock {
+    padding-bottom: 0.65rem;
+  }
+
+  .workspace-shell .starter-prompts {
+    width: min(100%, 22rem);
+    padding-inline: 0.25rem;
+  }
+
+  .workspace-shell .starter-prompts button {
+    min-height: 40px;
+    max-width: 100%;
+  }
+
+  .workspace-shell .panel,
+  .workspace-shell .card,
+  .workspace-shell .empty-panel,
+  .workspace-shell .data-panel,
+  .workspace-shell .metric-card,
+  .workspace-shell .trade-card {
+    min-width: 0;
+  }
+
+  .workspace-shell table {
+    max-width: 100%;
+  }
+
+  .workspace-shell .mobile-nav {
+    display: flex;
+    min-height: calc(62px + env(safe-area-inset-bottom));
+    border-top: 1px solid #1f1f1f;
+    background: rgb(0 0 0 / 0.92);
+    box-shadow: none;
+    backdrop-filter: blur(16px);
+  }
+
+  .workspace-shell .mobile-nav a,
+  .workspace-shell .mobile-nav button {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    min-height: 44px;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem;
+    padding: 0.2rem 0.15rem;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #888;
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    text-decoration: none;
+  }
+
+  .workspace-shell .mobile-nav a[aria-current="page"],
+  .workspace-shell .mobile-nav button.is-open {
+    color: #ededed;
+  }
+
+  .workspace-shell .mobile-nav a[aria-current="page"]::before,
+  .workspace-shell .mobile-nav button.is-open::before {
+    background: #ededed;
+  }
+
+  .auth-workspace-shell .auth-panel {
+    width: min(100%, 26rem);
+    margin-inline: auto;
+    padding: 1.25rem 1.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace-shell *,
+  .auth-workspace-shell * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * In-App Stock Token Trading Terminal (§18-§28 of the Terminal spec).
+ * Wide desktop: rail | chart | ticket; narrower layouts stack and use the
+ * portalled market picker. Market data remains source-labelled throughout.
+ * ---------------------------------------------------------------------------
+ */
+.workspace-shell .terminal-workspace {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.workspace-shell .terminal-layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr) 340px;
+  gap: 0.75rem;
+  align-items: start;
+}
+
+@media (max-width: 1439px) {
+  .workspace-shell .terminal-layout {
+    grid-template-columns: 214px minmax(0, 1fr) 316px;
+  }
+}
+
+@media (max-width: 1279px) {
+  .workspace-shell .terminal-layout {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .workspace-shell .terminal-rail {
+    display: none;
+  }
+}
+
+.workspace-shell .terminal-rail {
+  position: sticky;
+  top: 4.5rem;
+  display: flex;
+  min-height: 0;
+  max-height: calc(100dvh - 8.5rem);
+  flex-direction: column;
+  padding: 0.6rem;
+  overflow: hidden;
+  border: 1px solid #1f1f1f;
+  border-radius: 12px;
+  background: #0a0a0a;
+}
+
+.workspace-shell .terminal-center,
+.workspace-shell .terminal-ticket {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.workspace-shell .terminal-ticket {
+  position: sticky;
+  top: 4.5rem;
+  max-height: calc(100dvh - 8rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+@media (max-width: 1279px) {
+  .workspace-shell .terminal-ticket {
+    position: static;
+    width: 100%;
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+.workspace-shell .terminal-activity {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.5rem;
+}

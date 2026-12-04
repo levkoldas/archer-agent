@@ -1,0 +1,1 @@
+CREATE INDEX "chain_spend_reservation_active_idx" ON "chain_spend_reservations" USING btree ("id") WHERE "chain_spend_reservations"."status" = 'active';

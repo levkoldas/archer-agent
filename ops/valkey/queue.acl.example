@@ -1,0 +1,5 @@
+# Reference shape only. `pnpm deploy` generates /etc/valkey/queue.acl from
+# VALKEY_QUEUE_URL and stores the password as a SHA-256 ACL hash.
+# BullMQ is configured with prefix `rhaq`, producing `rhaq:*` keys/channels.
+user default off
+user queue-user on #SHA256_PASSWORD_HASH ~rhaq:* &rhaq:* +@all -ACL -CONFIG -DEBUG -FLUSHALL -FLUSHDB -SAVE -BGSAVE -SHUTDOWN -MODULE -REPLICAOF -SLAVEOF -MONITOR

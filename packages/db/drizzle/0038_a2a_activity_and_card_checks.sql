@@ -1,0 +1,3 @@
+CREATE INDEX "a2a_connection_card_check_idx" ON "a2a_agent_connections" USING btree ("last_tested_at" NULLS FIRST,"id") WHERE "a2a_agent_connections"."user_id" is not null and "a2a_agent_connections"."deleted_at" is null and "a2a_agent_connections"."revoked_at" is null
+        and ("a2a_agent_connections"."enabled" or "a2a_agent_connections"."status" = 'pending');--> statement-breakpoint
+CREATE INDEX "a2a_task_user_updated_idx" ON "a2a_tasks" USING btree ("user_id","updated_at","id") WHERE "a2a_tasks"."user_id" is not null;

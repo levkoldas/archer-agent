@@ -1,0 +1,65 @@
+{
+  "name": "@robinhood-agent/chain",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./dist/index.js"
+    },
+    "./browser": {
+      "types": "./src/browser.ts",
+      "default": "./dist/browser.js"
+    },
+    "./abi": {
+      "types": "./src/abi.ts",
+      "default": "./dist/abi.js"
+    },
+    "./client": {
+      "types": "./src/client.ts",
+      "default": "./dist/client.js"
+    },
+    "./contract": {
+      "types": "./src/contract.ts",
+      "default": "./dist/contract.js"
+    },
+    "./errors": {
+      "types": "./src/errors.ts",
+      "default": "./dist/errors.js"
+    },
+    "./networks": {
+      "types": "./src/networks.ts",
+      "default": "./dist/networks.js"
+    },
+    "./plans": {
+      "types": "./src/plans.ts",
+      "default": "./dist/plans.js"
+    },
+    "./tokens": {
+      "types": "./src/tokens.ts",
+      "default": "./dist/tokens.js"
+    }
+  },
+  "types": "./src/index.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint src --max-warnings=0",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@robinhood-agent/config": "workspace:*",
+    "@robinhood-agent/logging": "workspace:*",
+    "@robinhood-agent/shared": "workspace:*",
+    "decimal.js": "catalog:",
+    "viem": "catalog:",
+    "zod": "catalog:",
+    "@robinhood-agent/cache": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "eslint": "catalog:",
+    "typescript": "catalog:"
+  }
+}

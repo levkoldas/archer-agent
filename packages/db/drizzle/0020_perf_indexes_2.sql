@@ -1,0 +1,1 @@
+CREATE INDEX IF NOT EXISTS "equity_filing_document_repair_idx" ON "equity_filing_documents" ("extraction_status", "updated_at") WHERE ("extraction_status" = 'pending' OR "extraction_status" = 'available');

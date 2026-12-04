@@ -1,0 +1,2 @@
+
+CREATE UNIQUE INDEX "ta_request_run_owner_idx" ON "token_analysis_requests" USING btree ("id","run_id");--> statement-breakpointALTER TABLE "token_analysis_request_revisions" ADD CONSTRAINT "ta_binding_request_run_fk" FOREIGN KEY ("request_id","run_id") REFERENCES "public"."token_analysis_requests"("id","run_id") ON DELETE no action ON UPDATE no action;

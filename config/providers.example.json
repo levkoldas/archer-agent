@@ -1,0 +1,78 @@
+{
+  "providers": {
+    "alibaba": {
+      "kind": "alibaba",
+      "apiKeyEnv": "ALIBABA_API_KEY",
+      "models": {
+        "qwen-flash": {
+          "upstreamModelId": "qwen-flash",
+          "toolCalling": true,
+          "structuredOutputs": true,
+          "reasoning": true,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 32768
+        }
+      }
+    },
+    "openrouter": {
+      "kind": "openrouter",
+      "apiKeyEnv": "OPENROUTER_API_KEY",
+      "models": {
+        "deepseek-v4-flash": {
+          "upstreamModelId": "deepseek/deepseek-v4-flash",
+          "toolCalling": true,
+          "structuredOutputs": true,
+          "reasoning": true,
+          "contextWindow": 1048576,
+          "maxOutputTokens": 131072
+        },
+        "glm-4.5": {
+          "upstreamModelId": "z-ai/glm-4.5",
+          "toolCalling": true,
+          "structuredOutputs": true,
+          "reasoning": true,
+          "contextWindow": 131072,
+          "maxOutputTokens": 98304
+        },
+        "kimi-k2": {
+          "upstreamModelId": "moonshotai/kimi-k2",
+          "toolCalling": true,
+          "structuredOutputs": true,
+          "reasoning": true,
+          "contextWindow": 131072,
+          "maxOutputTokens": 32768
+        }
+      }
+    },
+    "opencode-go": {
+      "kind": "opencode-go",
+      "apiKeyEnv": "OPENCODE_API_KEY",
+      "models": {
+        "deepseek-v4-flash": {
+          "upstreamModelId": "deepseek-v4-flash",
+          "toolCalling": true,
+          "structuredOutputs": true,
+          "reasoning": true,
+          "api": "chat-completions"
+        },
+        "mimo-v2.5": {
+          "upstreamModelId": "mimo-v2.5",
+          "toolCalling": true,
+          "structuredOutputs": true,
+          "reasoning": true,
+          "api": "chat-completions"
+        },
+        "x-preview-f-free": {
+          "upstreamModelId": "x-preview-f-free",
+          "toolCalling": true,
+          "structuredOutputs": false,
+          "reasoning": true,
+          "api": "chat-completions",
+          "freeTier": true,
+          "inputCostPerMillionUsd": "0",
+          "outputCostPerMillionUsd": "0"
+        }
+      }
+    }
+  }
+}

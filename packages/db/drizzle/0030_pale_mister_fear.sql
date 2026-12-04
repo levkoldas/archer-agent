@@ -1,0 +1,1 @@
+ALTER TABLE "equity_filings" ADD COLUMN "document_manifest" jsonb;

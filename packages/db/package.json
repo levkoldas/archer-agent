@@ -1,0 +1,41 @@
+{
+  "name": "@robinhood-agent/db",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./dist/index.js"
+    },
+    "./schema": {
+      "types": "./src/schema/index.ts",
+      "default": "./dist/schema/index.js"
+    }
+  },
+  "types": "./src/index.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint src --max-warnings=0",
+    "db:generate": "drizzle-kit generate",
+    "db:check": "drizzle-kit check",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@robinhood-agent/config": "workspace:*",
+    "@robinhood-agent/equity-research": "workspace:*",
+    "@robinhood-agent/shared": "workspace:*",
+    "drizzle-orm": "catalog:",
+    "pg": "catalog:",
+    "@robinhood-agent/token-analysis": "workspace:*",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@types/pg": "catalog:",
+    "drizzle-kit": "catalog:",
+    "eslint": "catalog:",
+    "typescript": "catalog:"
+  }
+}

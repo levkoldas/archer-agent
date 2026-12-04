@@ -1,0 +1,101 @@
+{
+  "name": "@robinhood-agent/robinhood-chain",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./dist/index.js"
+    },
+    "./blockscout": {
+      "types": "./src/blockscout/index.ts",
+      "default": "./dist/blockscout/index.js"
+    },
+    "./bridge/adapters": {
+      "types": "./src/bridge/adapters.ts",
+      "default": "./dist/bridge/adapters.js"
+    },
+    "./bridge/router": {
+      "types": "./src/bridge/router.ts",
+      "default": "./dist/bridge/router.js"
+    },
+    "./contracts": {
+      "types": "./src/contracts.ts",
+      "default": "./dist/contracts.js"
+    },
+    "./morpho": {
+      "types": "./src/morpho.ts",
+      "default": "./dist/morpho.js"
+    },
+    "./networks": {
+      "types": "./src/networks.ts",
+      "default": "./dist/networks.js"
+    },
+    "./perps": {
+      "types": "./src/perps/index.ts",
+      "default": "./dist/perps/index.js"
+    },
+    "./registry": {
+      "types": "./src/registry.ts",
+      "default": "./dist/registry.js"
+    },
+    "./status": {
+      "types": "./src/status.ts",
+      "default": "./dist/status.js"
+    },
+    "./stock-tokens": {
+      "types": "./src/stock-tokens/index.ts",
+      "default": "./dist/stock-tokens/index.js"
+    },
+    "./token-launch/schemas": {
+      "types": "./src/token-launch/schemas.ts",
+      "default": "./dist/token-launch/schemas.js"
+    },
+    "./swap/router": {
+      "types": "./src/swap/router.ts",
+      "default": "./dist/swap/router.js"
+    },
+    "./swap/types": {
+      "types": "./src/swap/types.ts",
+      "default": "./dist/swap/types.js"
+    }
+  },
+  "types": "./src/index.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint src --max-warnings=0",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@arbitrum/sdk": "catalog:",
+    "@chainlink/ccip-sdk": "catalog:",
+    "@morpho-org/blue-sdk": "catalog:",
+    "@morpho-org/morpho-sdk": "catalog:",
+    "@robinhood-agent/chain": "workspace:*",
+    "@robinhood-agent/config": "workspace:*",
+    "@robinhood-agent/logging": "workspace:*",
+    "@robinhood-agent/queue": "workspace:*",
+    "@robinhood-agent/shared": "workspace:*",
+    "@uniswap/liquidity-launcher-sdk": "2.2.0",
+    "@uniswap/permit2-sdk": "catalog:",
+    "@uniswap/sdk-core": "catalog:",
+    "@uniswap/v2-sdk": "catalog:",
+    "@uniswap/v3-sdk": "catalog:",
+    "@uniswap/v4-sdk": "catalog:",
+    "decimal.js": "catalog:",
+    "@ethersproject/providers": "catalog:",
+    "jsbi": "catalog:",
+    "viem": "catalog:",
+    "zod": "catalog:",
+    "@robinhood-agent/token-analysis": "workspace:*",
+    "@robinhood-agent/remote-security": "workspace:*",
+    "@robinhood-agent/cache": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "eslint": "catalog:",
+    "typescript": "catalog:"
+  }
+}

@@ -1,0 +1,4 @@
+# Reference shape only. `pnpm deploy` generates /etc/valkey/cache.acl from
+# VALKEY_CACHE_URL and stores the password as a SHA-256 ACL hash.
+user default off
+user cache-user on #SHA256_PASSWORD_HASH ~rhac:* &rhac:* +@all -ACL -CONFIG -DEBUG -FLUSHALL -FLUSHDB -SAVE -BGSAVE -SHUTDOWN -MODULE -REPLICAOF -SLAVEOF -MONITOR

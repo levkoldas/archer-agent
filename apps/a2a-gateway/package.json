@@ -1,0 +1,37 @@
+{
+  "name": "@robinhood-agent/a2a-gateway",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint src --max-warnings=0",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@a2a-js/sdk": "catalog:",
+    "@bufbuild/protobuf": "catalog:",
+    "@grpc/grpc-js": "catalog:",
+    "@robinhood-agent/a2a": "workspace:*",
+    "@robinhood-agent/config": "workspace:*",
+    "@robinhood-agent/db": "workspace:*",
+    "@robinhood-agent/logging": "workspace:*",
+    "@robinhood-agent/mcp": "workspace:*",
+    "@robinhood-agent/queue": "workspace:*",
+    "@robinhood-agent/remote-security": "workspace:*",
+    "drizzle-orm": "catalog:",
+    "express": "catalog:",
+    "jose": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@types/express": "catalog:",
+    "@types/node": "catalog:",
+    "eslint": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:"
+  }
+}

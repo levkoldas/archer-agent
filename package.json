@@ -1,0 +1,51 @@
+{
+  "name": "robinhood-agent-platform",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@11.29.0",
+  "engines": {
+    "node": ">=24.0.0 <25",
+    "pnpm": ">=11 <12"
+  },
+  "scripts": {
+    "dev": "pnpm --filter '@robinhood-agent/web^...' --filter '@robinhood-agent/worker^...' run --if-present build && pnpm --parallel --filter @robinhood-agent/web --filter @robinhood-agent/worker dev",
+    "build": "node scripts/run-local.mjs app -- pnpm -r --if-present build",
+    "typecheck": "node scripts/run-local.mjs app -- pnpm -r --if-present typecheck",
+    "lint": "pnpm -r --if-present lint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "db:generate": "node scripts/run-local.mjs migrate -- pnpm --filter @robinhood-agent/db db:generate",
+    "db:check": "node scripts/run-local.mjs migrate -- pnpm --filter @robinhood-agent/db db:check",
+    "db:migrate": "node scripts/run-local.mjs migrate -- tsx packages/db/src/migrate.ts",
+    "auth:generate": "node scripts/run-local.mjs app -- pnpm --filter @robinhood-agent/auth auth:generate",
+    "start:web": "node scripts/run-local.mjs app -- pnpm --filter @robinhood-agent/web start",
+    "start:worker": "node scripts/run-local.mjs worker -- pnpm --filter @robinhood-agent/worker start",
+    "smoke": "node scripts/run-local.mjs app -- tsx scripts/smoke.ts",
+    "smoke:a2a": "node scripts/run-local.mjs app -- tsx scripts/smoke-a2a.mts",
+    "token-launch:snapshot": "node scripts/run-local.mjs app -- tsx packages/robinhood-chain/scripts/snapshot-token-launch.mts",
+    "token-launch:verify": "node scripts/run-local.mjs app -- tsx packages/robinhood-chain/scripts/snapshot-token-launch.mts --verify",
+    "token-launch:reconcile": "node scripts/run-local.mjs worker -- tsx scripts/reconcile-token-launch.mts",
+    "a2a:token": "node scripts/run-local.mjs migrate -- tsx scripts/create-a2a-token.mts",
+    "dev:a2a": "pnpm --filter '@robinhood-agent/a2a-gateway^...' run --if-present build && node scripts/run-local.mjs app -- pnpm --filter @robinhood-agent/a2a-gateway dev",
+    "start:a2a": "node scripts/run-local.mjs app -- pnpm --filter @robinhood-agent/a2a-gateway start",
+    "deploy": "bash deploy/deploy.sh",
+    "video:studio": "pnpm --filter @robinhood-agent/social-videos studio",
+    "video:render": "pnpm --filter @robinhood-agent/social-videos render:all",
+    "cache:fences": "node scripts/run-local.mjs migrate -- tsx scripts/external-read-fences.mts"
+  },
+  "devDependencies": {
+    "@eslint/js": "catalog:",
+    "drizzle-kit": "catalog:",
+    "eslint": "catalog:",
+    "eslint-config-next": "catalog:",
+    "prettier": "catalog:",
+    "prettier-plugin-tailwindcss": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "npm:@typescript/typescript6@6.0.2",
+    "typescript-eslint": "catalog:",
+    "@a2a-js/sdk": "catalog:",
+    "@grpc/grpc-js": "catalog:",
+    "@types/pg": "catalog:",
+    "pg": "catalog:"
+  }
+}

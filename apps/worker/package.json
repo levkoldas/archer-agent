@@ -1,0 +1,51 @@
+{
+  "name": "@robinhood-agent/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "types": "./src/index.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "node ../../scripts/run-local.mjs worker -- tsx watch src/index.ts",
+    "start": "node dist/index.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint src --max-warnings=0",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@robinhood-agent/a2a": "workspace:*",
+    "@robinhood-agent/agent": "workspace:*",
+    "@robinhood-agent/automations": "workspace:*",
+    "@robinhood-agent/chain": "workspace:*",
+    "@robinhood-agent/chain-service": "workspace:*",
+    "@robinhood-agent/config": "workspace:*",
+    "@robinhood-agent/conversations": "workspace:*",
+    "@robinhood-agent/db": "workspace:*",
+    "@robinhood-agent/equity-research": "workspace:*",
+    "@robinhood-agent/logging": "workspace:*",
+    "@robinhood-agent/mcp": "workspace:*",
+    "@robinhood-agent/queue": "workspace:*",
+    "@robinhood-agent/robinhood": "workspace:*",
+    "@robinhood-agent/robinhood-chain": "workspace:*",
+    "@robinhood-agent/trade-service": "workspace:*",
+    "ai": "catalog:",
+    "bullmq": "catalog:",
+    "drizzle-orm": "catalog:",
+    "nodemailer": "catalog:",
+    "zod": "catalog:",
+    "@robinhood-agent/shared": "workspace:*",
+    "@robinhood-agent/cache": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "eslint": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:"
+  }
+}

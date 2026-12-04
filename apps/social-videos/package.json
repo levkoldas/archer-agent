@@ -1,0 +1,39 @@
+{
+  "name": "@robinhood-agent/social-videos",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "audio:bed": "node scripts/generate-bed.mjs",
+    "render:reel": "remotion render src/index.ts ArcherFeatureReel out/archer-feature-reel.mp4",
+    "render:receipt": "remotion render src/index.ts RunReceipt out/run-receipt.mp4",
+    "render:connections": "remotion render src/index.ts ConnectionUsage out/connection-usage.mp4",
+    "render:todos": "remotion render src/index.ts TodoPage out/todo-page.mp4",
+    "render:chat": "remotion render src/index.ts ChatEdit out/chat-edit.mp4",
+    "render:partnership": "remotion render src/index.ts OddyseyPartnership out/oddysey-partnership.mp4",
+    "render:stills": "remotion still src/index.ts ConnectionUsageGraph out/connection-usage-graph.png --frame=24 && remotion still src/index.ts RunReceiptGraph out/run-receipt-graph.png --frame=24 && remotion still src/index.ts ConnectionHealthStill out/connection-health.png --frame=24 && remotion still src/index.ts ChartsInChatStill out/charts-in-chat.png --frame=24",
+    "render:eight": "pnpm render:reel && pnpm render:receipt && pnpm render:todos && pnpm render:chat && pnpm render:partnership && pnpm render:stills",
+    "render:posts": "pnpm render:reel && pnpm render:receipt && pnpm render:chat && pnpm render:partnership && pnpm render:stills",
+    "render:all": "pnpm render:reel && pnpm render:receipt && pnpm render:connections && pnpm render:todos && pnpm render:chat && pnpm render:partnership && pnpm render:stills",
+    "render:research-overview": "remotion render src/index.ts ResearchOverview out/research-overview.mp4",
+    "render:research-financials": "remotion render src/index.ts ResearchFinancials out/research-financials.mp4",
+    "render:research-filings": "remotion render src/index.ts ResearchFilings out/research-filings.mp4",
+    "render:research-stills": "remotion still src/index.ts ResearchMetricsStill out/research-metrics.png --frame=24 && remotion still src/index.ts ResearchScreenerStill out/research-screener.png --frame=24 && remotion still src/index.ts ResearchValuationStill out/research-valuation.png --frame=24 && remotion still src/index.ts ResearchArticleBanner out/research-article-banner.png --frame=24",
+    "render:research": "pnpm render:research-overview && pnpm render:research-financials && pnpm render:research-filings && pnpm render:research-stills"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.548",
+    "@remotion/google-fonts": "^4.0.548",
+    "@remotion/transitions": "^4.0.548",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "remotion": "^4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "typescript": "catalog:"
+  }
+}

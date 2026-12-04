@@ -1,0 +1,45 @@
+{
+  "name": "@robinhood-agent/auth",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./client": {
+      "types": "./src/client.ts",
+      "default": "./dist/client.js"
+    },
+    "./server": {
+      "types": "./src/server.ts",
+      "default": "./dist/server.js"
+    },
+    "./wallet": {
+      "types": "./src/wallet.ts",
+      "default": "./dist/wallet.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint src --max-warnings=0",
+    "clean": "rm -rf dist",
+    "auth:generate": "better-auth generate --config src/server.ts --output src/generated-schema.ts"
+  },
+  "dependencies": {
+    "@better-auth/passkey": "catalog:",
+    "@noble/curves": "catalog:",
+    "@noble/hashes": "catalog:",
+    "@robinhood-agent/config": "workspace:*",
+    "@robinhood-agent/db": "workspace:*",
+    "@robinhood-agent/logging": "workspace:*",
+    "@robinhood-agent/queue": "workspace:*",
+    "better-auth": "catalog:",
+    "drizzle-orm": "catalog:",
+    "ioredis": "catalog:",
+    "server-only": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "eslint": "catalog:",
+    "typescript": "catalog:"
+  }
+}

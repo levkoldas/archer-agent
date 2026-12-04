@@ -1,0 +1,46 @@
+[Unit]
+Description=Robinhood Agent Critical Worker (chain/trade reconciliation)
+After=network-online.target postgresql.service valkey-queue.service valkey-cache.service
+Wants=network-online.target postgresql.service valkey-queue.service valkey-cache.service
+StartLimitIntervalSec=60
+StartLimitBurst=10
+
+[Service]
+Type=simple
+User=robinhood-agent
+Group=robinhood-agent
+WorkingDirectory=/srv/robinhood-agent/app/worker
+EnvironmentFile=/etc/robinhood-agent/app.env
+EnvironmentFile=/etc/robinhood-agent/worker.env
+Environment=NODE_ENV=production
+Environment=ROBINHOOD_AGENT_PROCESS=worker
+Environment=DATABASE_CRITICAL_WORKER_POOL_MAX=6
+Environment=NODE_OPTIONS=--max-old-space-size=1024
+ExecStart=/usr/bin/env WORKER_ROLE=critical /usr/local/bin/node apps/worker/dist/index.js
+Restart=on-failure
+RestartSec=3s
+TimeoutStartSec=60s
+TimeoutStopSec=60s
+KillSignal=SIGTERM
+UMask=0077
+LimitNOFILE=65535
+MemoryHigh=1G
+MemoryMax=1.5G
+MemorySwapMax=4G
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictRealtime=true
+SystemCallArchitectures=native
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+ReadWritePaths=/var/lib/robinhood-agent
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,47 @@
+[Unit]
+Description=Robinhood Agent Web
+After=network-online.target postgresql.service valkey-queue.service valkey-cache.service
+Wants=network-online.target postgresql.service valkey-queue.service valkey-cache.service
+StartLimitIntervalSec=60
+StartLimitBurst=10
+
+[Service]
+Type=simple
+User=robinhood-agent
+Group=robinhood-agent
+WorkingDirectory=/srv/robinhood-agent/app/web
+EnvironmentFile=/etc/robinhood-agent/app.env
+Environment=NODE_ENV=production
+Environment=HOSTNAME=127.0.0.1
+Environment=PORT=3000
+Environment=ROBINHOOD_AGENT_PROCESS=web
+Environment=DATABASE_WEB_POOL_MAX=8
+Environment=NODE_OPTIONS=--max-old-space-size=1024
+ExecStart=/usr/local/bin/node apps/web/server.js
+Restart=on-failure
+RestartSec=3s
+TimeoutStartSec=60s
+TimeoutStopSec=30s
+KillSignal=SIGTERM
+UMask=0077
+LimitNOFILE=65535
+MemoryHigh=1.5G
+MemoryMax=2G
+MemorySwapMax=4G
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictRealtime=true
+SystemCallArchitectures=native
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+ReadWritePaths=/var/lib/robinhood-agent
+
+[Install]
+WantedBy=multi-user.target

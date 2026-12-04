@@ -1,0 +1,286 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1787287092649,
+      "tag": "0000_complex_lila_cheney",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1787290607850,
+      "tag": "0001_even_boom_boom",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1787296335956,
+      "tag": "0002_cooing_lake",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1787466973888,
+      "tag": "0003_wallet_identity",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1787591278798,
+      "tag": "0004_chat_message_idempotency",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1787645291250,
+      "tag": "0005_eager_colossus",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1787645489869,
+      "tag": "0006_solid_romulus",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1787655409190,
+      "tag": "0007_glorious_lila_cheney",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1787660000000,
+      "tag": "0008_todos_and_watchlist_order",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1787726668276,
+      "tag": "0009_volatile_the_initiative",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1787728441450,
+      "tag": "0010_dazzling_valkyrie",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1787730236449,
+      "tag": "0011_robust_namor",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1787731632276,
+      "tag": "0012_yummy_metal_master",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1787737021080,
+      "tag": "0013_blockscout_oracle_type",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1787742000000,
+      "tag": "0014_stock_token_dex_market",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1787745600000,
+      "tag": "0015_generic_mcp_connections",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1787749200000,
+      "tag": "0016_chain_proposal_execution_wallet",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1787796000000,
+      "tag": "0017_mcp_connection_diagnostics",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1787904000000,
+      "tag": "0018_equity_research",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1790000000000,
+      "tag": "0019_perf_indexes",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1790010000000,
+      "tag": "0020_perf_indexes_2",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1790010001000,
+      "tag": "0021_a2a_protocol",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1790010002000,
+      "tag": "0022_a2a_channel",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1790010003000,
+      "tag": "0023_terminal_origin_metadata",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1790010004000,
+      "tag": "0024_token_launch",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1790010004001,
+      "tag": "0025_square_princess_powerful",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1790010004002,
+      "tag": "0026_great_inhumans",
+      "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1790010004003,
+      "tag": "0027_gorgeous_dreaming_celestial",
+      "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1790010004004,
+      "tag": "0028_token_analysis_outbox_compatibility",
+      "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1790010004005,
+      "tag": "0029_odd_smasher",
+      "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1790010004006,
+      "tag": "0030_pale_mister_fear",
+      "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1796241137306,
+      "tag": "0031_better_auth_provider_account_identity",
+      "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1796314055075,
+      "tag": "0032_notification_inbox_and_usage_rollup",
+      "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1796315709877,
+      "tag": "0033_chain_active_reservation_sweep",
+      "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1796316425758,
+      "tag": "0034_transactional_email_delivery_state",
+      "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1796316834356,
+      "tag": "0035_retire_unhandled_launch_outbox",
+      "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1796317864107,
+      "tag": "0036_fence_equity_research_brief_generation",
+      "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "7",
+      "when": 1796320161912,
+      "tag": "0037_retire_unverified_remote_execution",
+      "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1796321832384,
+      "tag": "0038_a2a_activity_and_card_checks",
+      "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1796326126848,
+      "tag": "0039_durable_usage_rollup",
+      "breakpoints": true
+    }
+  ]
+}

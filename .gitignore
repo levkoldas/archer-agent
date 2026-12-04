@@ -1,0 +1,48 @@
+# Dependencies, builds, profiling, and generated media
+node_modules/
+.pnpm-store/
+.next/
+.next-profiles/
+dist/
+coverage/
+*.tsbuildinfo
+*.log
+/apps/social-videos/public/audio/
+/.deploy/
+
+# Secrets, private provider configurations, and local data
+.env
+.env.*
+!.env.example
+*.env
+*.env.*
+!*.env.example
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+/config/providers.json
+/config/token-analysis-sources.json
+/config/a2a-issuers.json
+/var/
+/local/equity-research-documents/
+*.sqlite
+*.sqlite3
+*.dump
+*.rdb
+*.aof
+
+# Editor, OS, and local assistant files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+AGENTS.md
+CLAUDE.md
+
+# Keep private planning notes out of the release.
+/*.md
+!/README.md
+/docs/

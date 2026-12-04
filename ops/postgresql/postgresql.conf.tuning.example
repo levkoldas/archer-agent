@@ -1,0 +1,28 @@
+# PostgreSQL 18/19 tuning excerpt. Size from actual RAM; these are
+# starting values for a 16 GB host, not fixed answers.
+listen_addresses = '127.0.0.1,::1'
+password_encryption = 'scram-sha-256'
+# Keep any other libraries already loaded by the host.
+shared_preload_libraries = 'pg_stat_statements'
+compute_query_id = on
+pg_stat_statements.max = 10000
+pg_stat_statements.track = top
+track_io_timing = on
+log_checkpoints = on
+log_lock_waits = on
+deadlock_timeout = '1s'
+
+shared_buffers = 4GB
+effective_cache_size = 10GB
+# Per sort/hash operation, not per connection. Account for concurrent queries
+# and parallel workers before raising it.
+work_mem = 16MB
+maintenance_work_mem = 512MB
+max_connections = 100
+
+# pgBackRest continuous WAL archiving. Enable only after configuring
+# the repository and stanza for this cluster and verifying a backup/restore.
+# Without a working archive command, pg_wal can fill the disk.
+# archive_mode = on
+# archive_command = 'pgbackrest --stanza=robinhood-agent archive-push "%p"'
+# restore_command = 'pgbackrest --stanza=robinhood-agent archive-get "%f" "%p"'

@@ -1,0 +1,72 @@
+{
+  email {$ACME_EMAIL}
+  servers {
+    protocols h1 h2 h3
+  }
+}
+
+{$CADDY_SITES} {
+  encode zstd gzip
+
+  header {
+    Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    X-Content-Type-Options "nosniff"
+    Referrer-Policy "strict-origin-when-cross-origin"
+    Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    X-Frame-Options "DENY"
+    -Server
+  }
+
+  # This application intentionally uses API routes rather than Next.js Server
+  # Actions. Reject synthetic Next-Action requests at the edge so Internet
+  # probes cannot reach the React Server Components action handler or pollute
+  # application logs.
+  @unexpected_server_action header Next-Action *
+  respond @unexpected_server_action 404
+
+  # The Provider API is a loopback-only service boundary for the separately
+  # deployed protocol gateway. JWT validation remains mandatory in Next.js,
+  # but the public reverse proxy must never forward these routes.
+  @private_provider path /api/provider /api/provider/*
+  respond @private_provider 404
+
+  # A2A protocol edge: public Agent Card / JWKS and /a2a/* traffic goes
+  # to the dedicated A2A gateway HTTP listener with streaming flush behavior;
+  # gRPC (h2c) goes to the dedicated gRPC listener.
+  @a2a_http path /.well-known/agent-card.json /.well-known/jwks.json /a2a/*
+  reverse_proxy @a2a_http 127.0.0.1:3001 {
+    flush_interval -1
+    health_uri /health/live
+    health_interval 10s
+    health_timeout 5s
+    health_fails 3
+    health_passes 1
+  }
+
+  @a2a_grpc {
+    protocol http/2
+    header Content-Type application/grpc*
+  }
+  reverse_proxy @a2a_grpc h2c://127.0.0.1:3002
+
+  reverse_proxy 127.0.0.1:3000 {
+    header_up X-Real-IP {remote_host}
+    health_uri /api/health/live
+    # A cold route load on the single-instance host must not quarantine the
+    # only upstream after one slow probe. Require sustained failures, and
+    # probe frequently enough to restore service promptly after recovery.
+    health_interval 10s
+    health_timeout 5s
+    health_fails 3
+    health_passes 1
+  }
+
+  log {
+    output file /var/log/caddy/robinhood-agent-access.json {
+      roll_size 100MiB
+      roll_keep 10
+      roll_keep_for 720h
+    }
+    format json
+  }
+}
